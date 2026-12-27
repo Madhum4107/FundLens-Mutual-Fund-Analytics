@@ -9,7 +9,7 @@ This folder contains the SQL definitions and analytical queries used by the Fund
 
 ## Schema workflow
 
-The schema file defines the database structures used to organize fund, date, NAV, transaction, performance, and industry records. Review the actual definitions in `schema.sql before creating or modifying the database.
+The schema file defines the database structures used to organize fund, date, NAV, transaction, performance, and industry records. Review the actual definitions in `schema.sql` before creating or modifying the database.
 
 ## Query topics
 
