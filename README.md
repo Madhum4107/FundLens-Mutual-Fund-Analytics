@@ -38,7 +38,7 @@ The project combines data preparation, SQL-based storage, quantitative analysis,
 | Fund Explorer | Scheme comparison, historical returns, Sharpe ratio, expense ratio |
 | Industry Trends | SIP inflows, fund-house AUM, category flows, folio growth |
 | Investor Activity | Transaction mix, transaction values, monthly activity |
-| About Me | Project profile information |
+| Project Information | Project purpose, scope, and methodology |
 | About & Methodology | Data coverage, methodology, assumptions, limitations |
 
 All dashboard figures are based on the historical data bundled with the project. The dashboard does not represent live market prices.
@@ -181,7 +181,6 @@ After the data prerequisites are resolved:
 - [Reports documentation](reports/README.md)
 - [Scripts documentation](scripts/README.md)
 - [SQL documentation](sql/README.md)
-- [Project provenance and usage notes](THIRD_PARTY_CREDITS.md)
 
 ## Important notes
 
@@ -189,7 +188,7 @@ After the data prerequisites are resolved:
 - Analytical results depend on the quality, coverage, and definitions of the underlying datasets.
 - Simulated outputs and historical performance do not predict future returns.
 - This project is for educational and analytical demonstration only; it is not investment advice.
-- Review project provenance and applicable usage permissions before redistributing bundled source materials.
+- The project uses historical mutual-fund datasets and selected materials supplied for an internship capstone. The repository maintainer has worked with the data and adapted the dashboard, project packaging, and portfolio presentation. Confirm applicable usage permissions before redistributing source materials.
 
 ---
 
