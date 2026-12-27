@@ -1,56 +1,45 @@
-# 📓 Notebooks Directory: Analytics & Data Engineering
+# Jupyter Notebooks
 
-This directory contains the sequential Jupyter Notebooks that document the exact methodology, thought process, and Python code used to transform raw data into actionable financial intelligence.
+This folder contains the notebooks used to document the data preparation, exploratory analysis, performance evaluation, and advanced analytics workflow.
 
-## 📂 Directory Structure
+## Notebook sequence
 
-```text
-📦notebooks
- ┣ 📜01_data_ingestion.ipynb
- ┣ 📜02_data_cleaning.ipynb
- ┣ 📜03_EDA_Analysis.ipynb
- ┣ 📜04_Performance_Analytics.ipynb
- ┣ 📜05_Advanced_Analytics.ipynb
- ┗ 📜README.md
-```
+Run the notebooks in numerical order when the required input datasets and dependencies are available.
 
-## 🔬 Execution Pipeline & Methodology
+| Notebook | Purpose |
+|---|---|
+| `01_data_ingestion.ipynb` | Load input datasets and inspect their structure |
+| `02_data_cleaning.ipynb` | Clean, validate, and prepare data |
+| `03_EDA_Analysis.ipynb` | Explore distributions, relationships, and trends |
+| `04_Performance_Analytics.ipynb` | Calculate scheme performance and risk metrics |
+| `05_Advanced_Analytics.ipynb` | Explore additional risk, portfolio, and investor analytics |
 
-For reproducibility, notebooks must be executed sequentially:
+## Install notebook dependencies
 
-### 01_data_ingestion.ipynb
-
-Focuses on schema validation. It verifies 100% mapping accuracy between fund master codes and historical NAV records.
-
-### 02_data_cleaning.ipynb
-
-The core ETL engine. Applies Pandas logic for handling missing values during market holidays, fixing structural errors, and utilizing SQLAlchemy to populate the SQLite database.
-
-### 03_EDA_Analysis.ipynb
-
-Drives exploratory data analysis. Uses Seaborn and Plotly to generate correlation matrices, demographic distributions, and AUM growth heatmaps.
-
-### 04_Performance_Analytics.ipynb
-
-The quantitative finance module. Computes annualized volatility, CAGR, Sharpe Ratio, Sortino Ratio, and constructs the Custom Fund Scorecard using weighted multi-variable ranking.
-
-### 05_Advanced_Analytics.ipynb
-
-Tackles predictive and risk analytics. Computes Historical Value at Risk (VaR), analyzes Sector Concentration (HHI), and conducts Investor Cohort Analysis to flag high-churn probability.
-
-## ⚙️ Prerequisites
-
-Install the required Python packages before execution:
-
-```bash
-pip install pandas numpy matplotlib seaborn plotly scipy sqlalchemy
-```
-
-### Optional: run the Jupyter notebooks
-
-The dashboard setup intentionally skips Jupyter to keep Windows installation shorter and avoid long-path issues. If you want to run the notebooks, install the optional dependencies from the project folder:
+From the repository root:
 
 ```powershell
 python -m pip install -r requirements-notebooks.txt
 python -m jupyter lab
 ```
+
+Open the notebooks in Jupyter and run cells in order. Some notebooks may depend on files created by earlier notebooks.
+
+## Analysis topics
+
+The notebooks cover:
+
+- Dataset inspection and schema validation
+- Missing-value and duplicate handling
+- Exploratory data analysis
+- NAV and return analysis
+- Volatility and risk-adjusted performance measures
+- Portfolio and sector analysis
+- Investor transaction and cohort exploration
+
+## Reproducibility
+
+- Run notebooks using the project environment and documented dependencies.
+- Check input paths and dataset date coverage before execution.
+- Re-run upstream notebooks when source data changes.
+- Treat projections and simulated results as analytical scenarios, not forecasts or guarantees.
