@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📊 FundLens
+# FundLens
 ### Mutual Fund Intelligence & Analytics Platform
 
 **Performance Analytics · Industry Trends · Investor Activity**
@@ -11,154 +11,186 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
 
-**Portfolio adaptation maintained by Madhumitha M**  
-[Email](mailto:madhum042007@gmail.com) · [GitHub](https://github.com/Madhum4107) · [LinkedIn](https://www.linkedin.com/in/madhumitha4107/)
-
 </div>
 
 ---
 
-## Project overview
+## Overview
 
-FundLens is a mutual-fund analytics platform that brings scheme-level NAV history, fund performance metrics, industry AUM and SIP trends, and investor transaction patterns into one interactive dashboard.
+FundLens is an interactive mutual-fund analytics application built to explore historical Net Asset Value (NAV), scheme performance, risk indicators, industry trends, and investor transaction patterns.
 
-This repository is a **portfolio adaptation and reproducible packaging** of the Bluestock Mutual Fund Analytics internship capstone materials supplied with the project. Original source materials and their attribution are retained; this repository does not claim sole authorship of the original capstone. See [THIRD_PARTY_CREDITS.md](THIRD_PARTY_CREDITS.md).
+The project combines data preparation, SQL-based storage, quantitative analysis, and interactive visualizations in one Streamlit dashboard.
 
-## Dashboard
+## Project objectives
 
-The Streamlit dashboard provides:
+- Explore historical NAV movements across mutual-fund schemes.
+- Compare scheme returns and selected risk metrics.
+- Review industry-level SIP, AUM, category-flow, and folio trends.
+- Examine transaction activity using aggregated demographic and geographic dimensions.
+- Present analytical outputs through interactive tables and charts.
+- Keep the analysis reproducible through documented data and code workflows.
 
-- **Overview:** dataset coverage, selected-fund NAV snapshot and industry pulse.
-- **Fund Explorer:** compare 1-year, 3-year and 5-year returns, Sharpe ratio and expense ratio.
-- **Industry Trends:** monthly SIP inflows, fund-house AUM, category flows and folio growth.
-- **Investor Activity:** transaction mix, transaction value and monthly activity.
-- **About Me:** portfolio maintainer profile, photo, email, LinkedIn and GitHub links.
-- **Methodology:** coverage notes and analytical limitations.
+## Dashboard modules
 
-All figures are based on the datasets included in this repository. The dashboard does not claim that the bundled data is live.
+| Module | Main capabilities |
+|---|---|
+| Overview | Dataset coverage, NAV snapshot, industry indicators |
+| Fund Explorer | Scheme comparison, historical returns, Sharpe ratio, expense ratio |
+| Industry Trends | SIP inflows, fund-house AUM, category flows, folio growth |
+| Investor Activity | Transaction mix, transaction values, monthly activity |
+| About Me | Project profile information |
+| About & Methodology | Data coverage, methodology, assumptions, limitations |
 
-## Technology
+All dashboard figures are based on the historical data bundled with the project. The dashboard does not represent live market prices.
 
-- Python, Pandas and NumPy
-- SQLite and SQL
-- Streamlit and Plotly
-- Jupyter Notebook (optional; install separately for notebook work)
-- Requests for the optional public NAV data fetch utility
-- SciPy for portfolio and statistical analysis scripts
+## Technology stack
 
-## Data included
+- **Language:** Python
+- **Data analysis:** Pandas, NumPy
+- **Visualization:** Plotly
+- **Dashboard:** Streamlit
+- **Database:** SQLite
+- **Querying:** SQL
+- **Analysis environment:** Jupyter Notebook
+- **Supporting analysis:** SciPy and related Python packages
 
-The bundled SQLite database contains the `dim_fund`, `fact_nav`, `fact_transactions`, `fact_performance` and `fact_aum` tables. Supporting CSV datasets are included under `data/raw/`; cleaned outputs and analysis artifacts are retained under `data/processed/` and `reports/`.
+## Data and analytical workflow
 
-The bundled NAV history spans **3 January 2022 to 29 May 2026**. This is a historical project dataset, not a real-time quote feed. Review `data_dictionary.md` for field definitions and `sql/queries.sql` for example analytical queries.
+1. Load the raw mutual-fund datasets.
+2. Validate columns, data types, and date fields.
+3. Clean and transform the data for analysis.
+4. Store structured records in SQLite.
+5. Calculate performance and risk indicators.
+6. Explore trends through notebooks, SQL queries, and Python scripts.
+7. Present selected results in the Streamlit dashboard.
 
-## Run locally (Windows 11)
-
-Use Python 3.11 or newer. Python 3.13 is supported by the project setup, subject to the availability of compatible package wheels for your machine.
-
-1. Extract the ZIP file.
-2. Open the extracted `FundLens-Mutual-Fund-Analytics` folder.
-3. Double-click `SETUP_AND_RUN_DASHBOARD.bat`.
-
-Or run these commands in PowerShell from the project folder:
-
-```powershell
-python --version
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m streamlit run streamlit_app.py
-```
-
-The app opens in your browser at `http://localhost:8501`.
-
-If PowerShell blocks activation, run the setup batch file instead; it does not require the `py` launcher.
-
-## Deploy on Streamlit Community Cloud
-
-1. Create a GitHub repository under your own GitHub account.
-2. Upload the contents of this project folder to the repository root (not the enclosing ZIP folder).
-3. Confirm that `streamlit_app.py`, `requirements.txt` and `data/db/bluestock_mf.db` are present in the repository.
-4. Open [Streamlit Community Cloud](https://share.streamlit.io/), sign in with GitHub and choose **Create app**.
-5. Select your repository, branch and `streamlit_app.py` as the main file.
-6. Deploy. When deployment succeeds, copy the generated app URL into the Live Demo section of your portfolio.
-
-**No API key or `.env` file is required to run or deploy the dashboard.** The optional email utility requires your own email settings and is not used by the dashboard.
-
-## Optional utilities
-
-### Refresh sample NAV files
-
-```powershell
-python scripts\live_nav_fetch.py
-```
-
-This requests data from the public `mfapi.in` endpoint and writes separate `*_live.csv` files into `data/raw/`. It does not automatically overwrite the bundled curated CSV files or rebuild the SQLite database.
-
-### Run analysis scripts
-
-```powershell
-python scripts\recommender.py
-python scripts\monte_carlo.py
-python scripts\portfolio_optimization.py
-```
-
-Some analysis scripts expect the bundled SQLite database and generated report files. Review each script's docstring before running it.
-
-### Optional email report
-
-Copy `.env.example` to `.env` and fill in your own sender, app password and recipient values. Never commit `.env` to GitHub. The dashboard does not need these settings.
+See [data_dictionary.md](data_dictionary.md) for field definitions and the README files inside each project folder for additional details.
 
 ## Repository structure
 
 ```text
 FundLens-Mutual-Fund-Analytics/
-├── .streamlit/
-│   └── config.toml
+├── .streamlit/       # Streamlit configuration
+├── assets/           # Project images and assets
+├── dashboard/        # Power BI dashboard file
 ├── data/
-│   ├── db/
-│   │   └── bluestock_mf.db
-│   ├── processed/
-│   └── raw/
-├── dashboard/
-│   └── bluestock_mf_dashboard.pbix
-├── docs/
-│   ├── Original_Capstone_Final_Report.docx
-│   └── Original_PowerBI_Dashboard_Export.pdf
-├── notebooks/
-├── reports/
-├── scripts/
-├── sql/
-├── streamlit_app.py
-├── run_pipeline.py
+│   ├── raw/          # Input datasets
+│   ├── processed/    # Cleaned datasets
+│   └── db/           # Local SQLite database
+├── docs/             # Project documentation
+├── notebooks/        # Step-by-step analysis
+├── reports/          # Charts, tables, and report outputs
+├── scripts/          # Data and analysis utilities
+├── sql/              # Database schema and queries
+├── streamlit_app.py  # Main Streamlit application
+├── run_pipeline.py   # Data pipeline entry point
 ├── requirements.txt
-├── data_dictionary.md
-└── README.md
+└── data_dictionary.md
 ```
 
-## Security and reproducibility notes
+## Run locally
 
-- Personal credentials from the supplied archive have been excluded.
-- `.env`, virtual environments, Python caches and local editor files are ignored by Git.
-- File paths in the NAV fetcher and execution scripts are resolved relative to the project folder.
-- The Streamlit app reads the bundled SQLite database using a path relative to `streamlit_app.py`.
-- The original ZIP is not modified; this is a separate output folder.
+### Requirements
 
-## Important disclaimer
+- Python 3.11 or newer
+- pip
+- Git (optional, for cloning the repository)
 
-FundLens is an educational analytics and portfolio demonstration project. Historical returns, risk metrics and simulated outputs are not guarantees of future performance and are not investment advice. Verify data provenance, dates and calculations before using any result for a financial decision.
+### 1. Clone the repository
 
-## Attribution
+```bash
+git clone https://github.com/Madhum4107/FundLens-Mutual-Fund-Analytics.git
+cd FundLens-Mutual-Fund-Analytics
+```
 
-See [THIRD_PARTY_CREDITS.md](THIRD_PARTY_CREDITS.md) for the original project source reference and the scope of this portfolio adaptation.
+### 2. Create and activate a virtual environment
 
+Windows PowerShell:
 
-### Optional: run the Jupyter notebooks
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-The dashboard setup intentionally skips Jupyter to keep Windows installation shorter and avoid long-path issues. If you want to run the notebooks, install the optional dependencies from the project folder:
+### 3. Install dependencies
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 4. Start the dashboard
+
+```powershell
+python -m streamlit run streamlit_app.py
+```
+
+Open the local URL printed in the terminal (normally `http://localhost:8501`).
+
+The dashboard expects the SQLite database at `data/db/bluestock_mf.db` and the supporting CSV files under `data/raw/`. Ensure these required data files are available before starting the application.
+
+## Optional analysis tools
+
+Install notebook dependencies:
 
 ```powershell
 python -m pip install -r requirements-notebooks.txt
 python -m jupyter lab
 ```
+
+Run individual analysis utilities from the repository root:
+
+```powershell
+python scripts\live_nav_fetch.py
+python scripts\recommender.py
+python scripts\monte_carlo.py
+python scripts\portfolio_optimization.py
+```
+
+Review each script's documentation and required inputs before running it. The NAV fetch utility retrieves data from a public endpoint and does not automatically rebuild the dashboard database.
+
+## Streamlit deployment
+
+The application can be deployed through [Streamlit Community Cloud](https://share.streamlit.io/).
+
+Before deployment, confirm that the repository contains:
+
+- `streamlit_app.py`
+- `requirements.txt`
+- The required SQLite database at `data/db/bluestock_mf.db`
+- The supporting CSV files used by the dashboard
+
+The database is currently excluded from Git tracking in the local project configuration. Do not publish private or sensitive financial records. Before enabling public deployment, verify that the database and all included datasets are appropriate for public release, then make the required data available through a safe deployment approach.
+
+After the data prerequisites are resolved:
+
+1. Sign in to Streamlit Community Cloud with GitHub.
+2. Select **Create app**.
+3. Choose this repository and the `main` branch.
+4. Set `streamlit_app.py` as the main file.
+5. Deploy and test every dashboard module.
+
+**Live dashboard:** Add the deployed application URL here when available.
+
+## Project documentation
+
+- [Data dictionary](data_dictionary.md)
+- [Dashboard documentation](dashboard/README.md)
+- [Data documentation](data/README.md)
+- [Notebook documentation](notebooks/README.md)
+- [Reports documentation](reports/README.md)
+- [Scripts documentation](scripts/README.md)
+- [SQL documentation](sql/README.md)
+- [Project provenance and usage notes](THIRD_PARTY_CREDITS.md)
+
+## Important notes
+
+- The bundled NAV and performance data is historical, not a live quote feed.
+- Analytical results depend on the quality, coverage, and definitions of the underlying datasets.
+- Simulated outputs and historical performance do not predict future returns.
+- This project is for educational and analytical demonstration only; it is not investment advice.
+- Review project provenance and applicable usage permissions before redistributing bundled source materials.
+
+---
+
+**FundLens — Mutual Fund Intelligence & Analytics Platform**
