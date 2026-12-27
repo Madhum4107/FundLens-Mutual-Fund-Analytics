@@ -34,6 +34,38 @@ div[data-testid="stTabs"] button[aria-selected="true"] { color: #fb7185; }
 </style>
 """, unsafe_allow_html=True)
 
+def build_database_from_csv():
+    """Build the SQLite database from the repository's bundled CSV datasets."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    required = {
+        "funds": RAW_DIR / "01_fund_master.csv",
+        "nav": RAW_DIR / "02_nav_history.csv",
+        "aum": RAW_DIR / "03_aum_by_fund_house.csv",
+        "performance": RAW_DIR / "07_scheme_performance.csv",
+    }
+    missing = [str(path.relative_to(BASE_DIR)) for path in required.values() if not path.exists()]
+    if missing:
+        raise FileNotFoundError("Required CSV dataset(s) missing: " + ", ".join(missing))
+
+    funds = pd.read_csv(required["funds"], dtype={"amfi_code": str})
+    nav = pd.read_csv(required["nav"], dtype={"amfi_code": str}).rename(columns={"date": "nav_date"})
+    performance = pd.read_csv(required["performance"], dtype={"amfi_code": str})
+    aum = pd.read_csv(required["aum"]).rename(columns={"date": "quarter_date"})
+
+    # Investor-level transaction records are not bundled in this public deployment.
+    transactions = pd.DataFrame(columns=[
+        "transaction_date", "transaction_type", "amount_inr", "kyc_status", "amfi_code"
+    ])
+    performance["is_anomaly"] = False
+
+    with sqlite3.connect(DB_PATH) as conn:
+        funds.to_sql("dim_fund", conn, if_exists="replace", index=False)
+        nav[["nav_date", "nav", "amfi_code"]].to_sql("fact_nav", conn, if_exists="replace", index=False)
+        performance.to_sql("fact_performance", conn, if_exists="replace", index=False)
+        transactions.to_sql("fact_transactions", conn, if_exists="replace", index=False)
+        aum.to_sql("fact_aum", conn, if_exists="replace", index=False)
+
+
 @st.cache_data(show_spinner="Loading the analytics database…")
 def load_tables(db_path: str):
     path = Path(db_path)
@@ -79,6 +111,8 @@ def load_tables(db_path: str):
     return funds, nav, perf, tx, aum, sip, folios, category_flows
 
 try:
+    if not DB_PATH.exists():
+        build_database_from_csv()
     funds, nav, perf, tx, aum, sip, folios, category_flows = load_tables(str(DB_PATH))
 except Exception as exc:
     st.error("FundLens could not load its bundled data.")
