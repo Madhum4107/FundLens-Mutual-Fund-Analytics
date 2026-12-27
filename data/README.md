@@ -1,44 +1,43 @@
-# 💾 Data Directory: The Central Data Lake
+# Data
 
-This directory functions as the central nervous system of the Bluestock Mutual Fund Analytics project. It manages the complete data lifecycle—from raw ingestion to cleaned staging and final analytical warehousing.
+This folder organizes the datasets used by the FundLens analytics workflow.
 
-## 📂 Directory Structure
+## Directory structure
 
 ```text
-📦data
- ┣ 📂raw
- ┃ ┣ 📜08_investor_transactions.csv ... (and other raw files)
- ┃ ┗ 📜125497_HDFC_TOP_100_live.csv ... (and other API fetched files)
- ┣ 📂processed
- ┃ ┣ 📜clean_nav_history.csv
- ┃ ┣ 📜clean_transaction.csv
- ┃ ┗ 📜clean_performance.csv
- ┣ 📂db
- ┃ ┗ 📜bluestock_mf.db
- ┗ 📜README.md
+data/
+├── raw/        # Input and source datasets
+├── processed/  # Cleaned and transformed datasets
+└── db/         # SQLite database used by the dashboard
 ```
 
-## 🏗️ Data Architecture & Pipeline
+## Data layers
 
-### raw/ (Data Ingestion Layer)
+### raw/
 
-Contains the immutable source files. This includes historical static datasets provided by Bluestock (32,778 transaction rows) and live data dynamically extracted using the mfapi.in REST API.
+Contains the input CSV files used for mutual-fund scheme, NAV, industry, performance, portfolio, and transaction analysis. Separate NAV files may also be created by the optional data-fetch utility.
 
-### processed/ (Transformation Layer)
+Treat raw input files as source data. Do not overwrite them during cleaning or transformation.
 
-The output of our Pandas-driven ETL pipeline. Data here has undergone strict cleaning protocols: missing values forward-filled (ffill), datetime standardized, duplicate records purged, and data types optimized.
+### processed/
 
-### db/ (Warehousing Layer)
+Contains prepared datasets used by downstream analysis and reporting. Typical preparation steps include date parsing, type conversion, duplicate checks, missing-value handling, and standardized column formats.
 
-Houses the bluestock_mf.db SQLite database. The processed data is loaded here into a highly structured Star Schema, ensuring extremely fast querying and seamless integration with BI tools.
+### db/
 
-> **Note:** Due to GitHub file size limits, exceptionally large raw datasets may be tracked using Git LFS or excluded via .gitignore.
+Contains the SQLite database used by the Streamlit application. The dashboard expects:
 
-### Optional: run the Jupyter notebooks
-
-The dashboard setup intentionally skips Jupyter to keep Windows installation shorter and avoid long-path issues. If you want to run the notebooks, install the optional dependencies from the project folder:
-
-```powershell
-python -m pip install -r requirements-notebooks.txt
-python -m jupyter lab
+```text
+data/db/bluestock_mf.db
 ```
+
+The database stores the structured tables queried by the application. It is excluded from Git tracking in the current local configuration; provide it through an appropriate, access-controlled deployment method after verifying that its contents are safe to publish.
+
+## Data handling notes
+
+- Validate data types, date ranges, duplicates, and missing values before analysis.
+- Do not publish personal, confidential, or identifiable financial information.
+- Keep a clear record of dataset sources, permissions, and update dates.
+- Historical data should not be described as live market data unless it has been refreshed and verified.
+
+See the root [data dictionary](../data_dictionary.md) for field definitions and the root project provenance notes for source and usage information.
