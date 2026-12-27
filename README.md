@@ -127,7 +127,7 @@ python -m streamlit run streamlit_app.py
 
 Open the local URL printed in the terminal (normally `http://localhost:8501`).
 
-The dashboard expects the SQLite database at `data/db/bluestock_mf.db` and the supporting CSV files under `data/raw/`. Ensure these required data files are available before starting the application.
+If the SQLite database is not present, the app builds it automatically from the required CSV files in `data/raw/`.
 
 ## Optional analysis tools
 
@@ -170,7 +170,7 @@ After the data prerequisites are resolved:
 4. Set `streamlit_app.py` as the main file.
 5. Deploy and test every dashboard module.
 
-**Live dashboard:** Add the deployed application URL here when available.
+**Live dashboard:** [Open FundLens — Mutual Fund Analytics](https://fundlens-mutual-fund-analytics-hvryu5bycmgkw9r3btkcrq.streamlit.app/)
 
 ## Project documentation
 
@@ -188,7 +188,7 @@ After the data prerequisites are resolved:
 - Analytical results depend on the quality, coverage, and definitions of the underlying datasets.
 - Simulated outputs and historical performance do not predict future returns.
 - This project is for educational and analytical demonstration only; it is not investment advice.
-- The project uses historical mutual-fund datasets and selected materials supplied for an internship capstone. The repository maintainer has worked with the data and adapted the dashboard, project packaging, and portfolio presentation. Confirm applicable usage permissions before redistributing source materials.
+- The project uses historical mutual-fund datasets for educational analysis. Verify that all datasets and materials are appropriate for public redistribution before reuse.
 
 ---
 
