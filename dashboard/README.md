@@ -1,58 +1,35 @@
-# 📊 Dashboard Directory: Business Intelligence & Visualization
+# Dashboard
 
-Welcome to the Dashboard directory. This folder contains the culmination of our data engineering and analytics efforts—a dynamic, interactive Power BI dashboard designed for stakeholders to extract immediate business insights.
+This folder contains the Power BI dashboard file used for interactive business-intelligence exploration.
 
-- `bluestock_mf_dashboard.pbix`: The final interactive Power BI dashboard containing industry, performance, and demographic analytics.
+## File
 
-## 📂 Directory Structure
+- `bluestock_mf_dashboard.pbix` — Power BI report containing mutual-fund industry, scheme-performance, investor-activity, and trend views.
 
-```text
-📦dashboard
- ┣ 📜bluestock_mf_dashboard.pbix
- ┗ 📜README.md
-```
+## Dashboard sections
 
-## 🎯 Objective
+### Industry overview
+Summarizes industry indicators such as assets under management, SIP activity, and folio trends.
 
-The primary goal of this dashboard is to democratize complex financial data. By translating millions of rows of raw NAV and transactional data into intuitive visualizations, it empowers decision-makers to track industry growth, evaluate fund performance, and understand investor demographics at a glance.
+### Fund performance
+Supports comparison of scheme-level return and risk indicators, including risk-versus-return exploration.
 
-## 🛠️ Dashboard Architecture (The 4 Pages)
+### Investor analytics
+Explores transaction patterns across available geographic and demographic groupings.
 
-The .pbix file is structurally divided into four comprehensive analytical views:
+### SIP and market trends
+Presents time-based SIP and category-flow trends alongside selected market indicators.
 
-### Industry Overview
+## Open the dashboard
 
-Features high-level KPI cards tracking Total AUM (₹81L Cr), Monthly SIP Inflows (₹31K Cr), and Folio Counts. It includes trend lines and bar charts mapping the dominance of top AMCs.
+1. Install Power BI Desktop.
+2. Open `bluestock_mf_dashboard.pbix`.
+3. Refresh the data only when the required source files and model connections are available.
 
-### Fund Performance
+The measures, visuals, and data model are stored in the Power BI file. Confirm data coverage and refresh status before interpreting results.
 
-Integrates our custom 0-100 Fund Scorecard. It utilizes scatter plots to visualize the Risk vs. Reward (Return vs. Volatility) paradigm, allowing users to identify top-tier funds instantly.
+## Notes
 
-### Investor Analytics
-
-Focuses on behavioral and demographic data. It breaks down transaction volumes geographically (State-wise & City Tier) and visualizes the distribution between SIP, Lumpsum, and Redemptions.
-
-### SIP & Market Trends
-
-A macro-economic view using dual-axis charts to correlate monthly SIP inflows with the Nifty 50 Benchmark, alongside category-wise heatmaps.
-
-## 🚀 How to Use
-
-### Prerequisites
-
-Ensure you have Power BI Desktop installed.
-
-### Action
-
-Open `bluestock_mf_dashboard.pbix`.
-
-All data models and DAX measures are pre-configured within the file.
-
-### Optional: run the Jupyter notebooks
-
-The dashboard setup intentionally skips Jupyter to keep Windows installation shorter and avoid long-path issues. If you want to run the notebooks, install the optional dependencies from the project folder:
-
-```powershell
-python -m pip install -r requirements-notebooks.txt
-python -m jupyter lab
-```
+- Dashboard values reflect the data loaded into the report.
+- Historical metrics are descriptive and do not predict future performance.
+- Review the repository's project provenance and usage notes before redistributing project materials.
