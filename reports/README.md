@@ -1,71 +1,49 @@
-# 📑 Reports Directory: Output & Deliverables
+# Reports and Visualizations
 
-This directory is the final repository for all exported analytical assets. It contains the visual and tabular evidence of the project's findings, ready for stakeholder presentations.
+This folder contains charts, exported tables, dashboard snapshots, and report documents generated for the FundLens analysis.
 
-## 📂 Directory Structure (Summarized)
+## Report categories
 
-```text
-📦reports
- ┣ 📜1. Daily NAV Trend for 40 Schemes (2022-2026).png
- ┣ 📜2. Monthly SIP Inflow Trend.png
- ┣ 📜3. Mutual Fund Folio Count Growth (Jan 2022 - Dec 2025).png
- ┣ 📜4. Yearly AUM Growth by Fund House (2022-2025).png
- ┣ 📜5. Category inflow heatmap (Net Inflow Intensity).png
- ┣ 📜6. Sector Allocation Across All Equity Funds.png
- ┣ 📜7. Investor Age Group Distributions.png
- ┣ 📜8. Investor Gender Split.png
- ┣ 📜9. SIP Amount Distribution by Age Group.png
- ┣ 📜10. Total SIP Amount by State.png
- ┣ 📜11. City Tier Distribution.png
- ┣ 📜12. Daily Return Correlation Matrix.png
- ┣ 📜benchmark_comparison.png
- ┣ 📜rolling_sharpe_chart.png
- ┣ 📜sector_hhi_chart.png
- ┣ 📜monte_carlo_projection.png
- ┣ 📜efficient_frontier.png
- ┣ 📜Dashboard - Page1.png to Page4.png
- ┣ 📜*.csv (Scorecards, VaR, HHI, Cohort Data)
- ┣ 📜Power BI Export Dashboard.pdf
- ┗ 📜Final_Report.docx
-```
+### Exploratory data analysis
 
-### 1. Exploratory Data Analysis (EDA) & Market Visuals
-* **Market Trends:** * `1. Daily NAV Trend for 40 Schemes (2022-2026).png`
-    * `2. Monthly SIP Inflow Trend.png`
-    * `3. Mutual Fund Folio Count Growth (Jan 2022 - Dec 2025).png`
-    * `4. Yearly AUM Growth by Fund House (2022-2025).png`
-* **Category & Sector Analysis:** * `5. Category inflow heatmap (Net Inflow Intensity).png`
-    * `6. Sector Allocation Across All equity Funds.png`
-* **Investor Analytics:** * `7. Investor Age Group Distributions.png`
-    * `8. Investor Gender Split.png`
-    * `9. SIP Amount Distribution by Age Group.png`
-    * `10. Total SIP Amount by state.png`
-    * `11. city Tier Distribution.png`
-* **Correlation:** `12. Daily Return Correlation Matrix (10 Selected Funds).png`
+- Historical NAV trends
+- Monthly SIP inflow trends
+- Mutual-fund folio growth
+- Fund-house AUM trends
+- Category-wise inflows
+- Sector allocation
+- Investor activity distributions
+- Return correlation analysis
 
-### 2. Advanced Quantitative Analytics
-* **Performance & Risk:** * `benchmark_comparison.png`
-    * `rolling_sharpe_chart.png`
-    * `sector_hhi_chart.png`
-* **Predictive Models:** * `monte_carlo_projection.png`: 5-Year NAV forecast with 5th, 50th, and 95th probability percentiles.
-    * `efficient_frontier.png`: Markowitz Efficient Frontier curve showcasing optimal portfolio allocation.
+### Performance and risk analysis
 
-### 3. Data Artifacts (.csv)
-* **Scorecards & Metrics:** `fund_scorecard.csv`, `alpha_beta.csv`
-* **Risk Reporting:** `var_cvar_reports.csv`, `sector_hhi.csv`
-* **Behavioral Data:** `cohort_analysis.csv`, `sip_continuity.csv`
+- Benchmark comparisons
+- Rolling Sharpe ratio analysis
+- Fund scorecards
+- Alpha and beta metrics
+- Value-at-Risk and Conditional Value-at-Risk outputs
+- Sector concentration analysis
 
-### 4. Executive Documentation & Dashboard Snapshots
-* **BI Exports:** Multi-page dashboard snapshots (`Dashboard - Page1.png` to `Page4.png`) and the consolidated `Power BI Export Dashboard.pdf`.
-* **Final Report:** `Final_Report.docx` containing the exhaustive project lifecycle documentation and strategic business insights.
+### Portfolio and scenario analysis
 
+- Efficient frontier visualization
+- Monte Carlo simulation outputs
+- Investor cohort analysis
+- SIP continuity analysis
 
+### Dashboard exports
 
-### Optional: run the Jupyter notebooks
+The folder also contains dashboard page images, exported reports, and supporting CSV files.
 
-The dashboard setup intentionally skips Jupyter to keep Windows installation shorter and avoid long-path issues. If you want to run the notebooks, install the optional dependencies from the project folder:
+## Reading the outputs
 
-```powershell
-python -m pip install -r requirements-notebooks.txt
-python -m jupyter lab
-```
+1. Check the report title and date range.
+2. Review the source dataset and metric definition.
+3. Confirm units, aggregation level, and missing-value treatment.
+4. Interpret simulated results as scenarios rather than predictions.
+
+## Reproducibility
+
+Where applicable, report outputs can be regenerated using the notebooks and scripts in the repository. See the corresponding folder documentation for dependencies and execution steps.
+
+All outputs are dependent on the underlying dataset and analytical assumptions. Historical observations and simulated scenarios do not guarantee future investment performance.
